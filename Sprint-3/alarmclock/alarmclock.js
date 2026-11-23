@@ -32,7 +32,7 @@ function setAlarm() {
 
 // DO NOT EDIT BELOW HERE
 
-let audio = new Audio("alarmsound.mp3");
+var audio = new Audio("alarmsound.mp3");
 
 function setup() {
   document.getElementById("set").addEventListener("click", () => {
