@@ -130,3 +130,42 @@ describe("toggleCompletedOnTask()", () => {
   });
 });
 
+describe("deleteCompleted()", () => {
+  test("Removes all completed tasks and keeps the others in order", () => {
+    const todos = createMockTodos();
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual([
+      { task: "Task 2 description", completed: false },
+      { task: "Task 4 description", completed: false },
+    ]);
+  });
+
+  test("Leaves the list unchanged when no task is completed", () => {
+    const todos = [
+      { task: "Task A", completed: false },
+      { task: "Task B", completed: false },
+    ];
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual([
+      { task: "Task A", completed: false },
+      { task: "Task B", completed: false },
+    ]);
+  });
+
+  test("Empties the list when every task is completed", () => {
+    const todos = [
+      { task: "Task A", completed: true },
+      { task: "Task B", completed: true },
+      { task: "Task C", completed: true },
+    ];
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual([]);
+  });
+
+  test("Does nothing to an empty list", () => {
+    const todos = [];
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual([]);
+  });
+});
+
