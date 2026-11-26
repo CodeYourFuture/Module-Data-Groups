@@ -10,9 +10,11 @@ const recipe = {
   ingredients: ["olive oil", "tomatoes", "salt", "pepper"],
 };
 
-console.log(`${recipe.title} serves ${recipe.serves}
-ingredients:
-${recipe.ingredients.join("\n")}`);
+const { title, serves, ingredients } = recipe;
+
+console.log(
+  `${title} serves ${serves} ingredients:\n${ingredients.join("\n")}`
+);
 
 // prediction: the above code prints:
 // bruschetta
