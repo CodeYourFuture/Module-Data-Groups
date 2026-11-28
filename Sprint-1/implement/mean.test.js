@@ -35,7 +35,7 @@ test("given [1, 2, 6], returns 3", () => {
 test("given [6], returns 6", () => {
   const list = [6];
   const result = calculateMean(list);
-  expect(6).toEqual(result);
+  expect(result).toEqual(6);
 });
 
 // Given an array containing negative or decimal numbers
