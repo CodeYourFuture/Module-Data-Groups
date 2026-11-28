@@ -7,10 +7,6 @@ function findMax(elements) {
     if (typeof element !== "number") {
       throw new Error("findMax requires an array of numbers");
     }
-
-    if (elements.length === 1) {
-      return element;
-    }
   }
   return Math.max(...elements);
 }
