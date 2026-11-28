@@ -19,7 +19,7 @@ E.g. dedupe([1, 2, 1]) returns [1, 2]
 test("given an empty array, it returns an empty array", () => {
   const list = [];
   const result = dedupe(list);
-  expect(dedupe(list)).toEqual(result);
+  expect(dedupe(result)).toEqual(list);
 });
 
 // Given an array with no duplicates
