@@ -24,7 +24,7 @@ function describeMedian(list) {
   try {
     return `The median is ${calculateMedian(list)}`;
   } catch (error) {
-    return error.message;
+    return `Could not calculate a median: ${error.message}`;
   }
 }
 
