@@ -15,4 +15,5 @@ function calculateMean(list) {
   }
   return Number(total.toFixed(2)) / list.length;
 }
+
 module.exports = calculateMean;
