@@ -39,6 +39,6 @@ test("given an empty array [], returns Could not calculate a median", () => {
 // Then it should return "Could not calculate a median: calculateMedian requires an array of numbers"
 test("given a non-array , returns Could not calculate a median", () => {
   expect(describeMedian("banana")).toBe(
-    "Could not calculate a median: calculateMedian requires a non-empty array"
+    "Could not calculate a median: calculateMedian requires an array of numbers"
   );
 });
