@@ -100,6 +100,45 @@ describe("deleteTask()", () => {
   });
 });
 
+describe("deleteCompleted", () => {
+  test("Should remove completed tasks and keep only incomplete tasks", () => {
+    const todos = createMockTodos();
+    const todosBeforeDeletionCompleted = createMockTodos();
+
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(2);
+    expect(todos[0]).toEqual(todosBeforeDeletionCompleted[1]);
+    expect(todos[1]).toEqual(todosBeforeDeletionCompleted[3]);
+  });
+
+  test("Should return an empty array when all tasks are completed", () => {
+    const todos = [
+      { task: "Task 1 description", completed: true },
+      { task: "Task 2 description", completed: true },
+    ];
+
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(0);
+  });
+
+  test("Should keep all tasks unchanged when none are completed", () => {
+    const todos = [
+      { task: "Task 1 description", completed: false },
+      { task: "Task 2 description", completed: false },
+    ];
+
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(2);
+    expect(todos).toEqual([
+      { task: "Task 1 description", completed: false },
+      { task: "Task 2 description", completed: false },
+    ]);
+  });
+});
+
 describe("toggleCompletedOnTask()", () => {
   test("Expect the 'completed' property to toggle on an existing task", () => {
     const todos = createMockTodos();
