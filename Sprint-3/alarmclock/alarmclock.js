@@ -1,4 +1,3 @@
-function setAlarm() {}
 let timer;
 function formatTime(totalSeconds) {
   let minutes = Math.floor(totalSeconds / 60);
