@@ -8,7 +8,15 @@
   ]
 
 */
-
+// In `todos.mjs`, implement a function `deleteCompleted(todoList)` that removes all completed
+//    ToDos from the given list.
+export function deleteCompleted(todos) {
+  for (let i = todos.length - 1; i >= 0; i--) {
+    if (todos[i].completed === true) {
+      todos.splice(i, 1);
+    }
+  }
+}
 // Append a new task to todos[]
 export function addTask(todos, task, completed = false) {
   todos.push({ task, completed });
