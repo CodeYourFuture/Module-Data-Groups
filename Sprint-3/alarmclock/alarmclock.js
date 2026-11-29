@@ -1,55 +1,31 @@
+let timer;
+
 function setAlarm() {
-  const timer = document.getElementById("timeRemaining");
-  const alarmInput = document.getElementById("alarmSet");
-  const inputValue = alarmInput.value.trim();
+  const alarmInput = document.getElementById("alarmSet").value;
+  const heading = document.getElementById("timeRemaining");
 
-  if (inputValue === "") {
-    timer.textContent = "Time Remaining: 00:00";
-    return;
-  }
-  const minutes = Math.floor(Number(inputValue) / 60);
-  const seconds = Number(inputValue) % 60;
+  let timeRemaining = Number(alarmInput);
 
-  timer.textContent = `Time Remaining: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-  return timer.textContent;
-}
-
-let countdown;
-let remainingSeconds = 0;
-
-function startAlarm() {
-  const timer = document.getElementById("timeRemaining");
-  const alarmInput = document.getElementById("alarmSet");
-
-  if (alarmInput.value.trim() === "" || Number(alarmInput.value) <= 0) {
+  if (alarmInput === "" || timeRemaining <= 0) {
     return;
   }
 
-  if (remainingSeconds === 0) {
-    remainingSeconds = Number(alarmInput.value);
-  }
+  clearInterval(timer);
 
-  clearInterval(countdown);
+  heading.textContent = `Time Remaining: 00:${String(timeRemaining).padStart(2, "0")}`;
 
-  function updateDisplay() {
-    const minutes = Math.floor(remainingSeconds / 60);
-    const seconds = remainingSeconds % 60;
+  timer = setInterval(() => {
+    timeRemaining = timeRemaining - 1;
 
-    timer.textContent = `Time Remaining: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-  }
+    heading.textContent = `Time Remaining: 00:${String(timeRemaining).padStart(2, "0")}`;
 
-  updateDisplay();
-
-  countdown = setInterval(() => {
-    remainingSeconds--;
-    updateDisplay();
-
-    if (remainingSeconds <= 0) {
+    if (timeRemaining === 0) {
+      clearInterval(timer);
       playAlarm();
-      clearInterval(countdown);
     }
   }, 1000);
 }
+
 // DO NOT EDIT BELOW HERE
 
 var audio = new Audio("alarmsound.mp3");
@@ -62,10 +38,6 @@ function setup() {
   document.getElementById("stop").addEventListener("click", () => {
     pauseAlarm();
   });
-
-  document.getElementById("start").addEventListener("click", () => {
-    startAlarm();
-  });
 }
 
 function playAlarm() {
@@ -74,7 +46,6 @@ function playAlarm() {
 
 function pauseAlarm() {
   audio.pause();
-  clearInterval(countdown);
 }
 
 window.onload = setup;
