@@ -133,4 +133,26 @@ describe("toggleCompletedOnTask()", () => {
     deleteCompleted(todos);
     expect(todos).toEqual([{ task: "B", completed: false }]);
   });
+  test("deleteCompleted removes all todos when every task is completed", () => {
+    const todos = [
+      { task: "A", completed: true },
+      { task: "B", completed: true },
+      { task: "C", completed: true },
+    ];
+    deleteCompleted(todos);
+    expect(todos).toEqual([]);
+  });
+  test("deleteCompleted keeps all todos when no task is completed", () => {
+    const todos = [
+      { task: "A", completed: false },
+      { task: "B", completed: false },
+      { task: "C", completed: false },
+    ];
+    deleteCompleted(todos);
+    expect(todos).toEqual([
+      { task: "A", completed: false },
+      { task: "B", completed: false },
+      { task: "C", completed: false },
+    ]);
+  });
 });
