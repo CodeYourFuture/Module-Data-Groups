@@ -90,6 +90,7 @@ describe("deleteTask()", () => {
     expect(todos).toEqual(todosBeforeDeletion);
   });
 });
+
 describe("toggleCompletedOnTask()", () => {
   test("Expect the 'completed' property to toggle on an existing task", () => {
     const todos = createMockTodos();
