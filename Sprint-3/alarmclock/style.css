@@ -1,35 +1,43 @@
 body {
-  background-color: aqua;
+  background-color: #eaf2f8;
+  font-family: Arial, sans-serif;
+  color: #333333;
 }
+
 .centre {
-  background-color: chartreuse;
   position: fixed;
   top: 50%;
   left: 50%;
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
+
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
 }
 
 #alarmSet {
   margin: 20px;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
 }
 
 h1 {
   text-align: center;
-}
-.buttons {
-  text-align: center;
+  color: #1976d2;
 }
 
-#set {
-  background-color: yellow;
-  font-weight: bold;
+button {
+  background-color: #1976d2;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
-#start {
-  background-color: green;
-  font-weight: bold;
-}
-#stop {
-  background-color: red;
-  font-weight: bold;
+
+button:hover {
+  background-color: #125ca1;
 }
