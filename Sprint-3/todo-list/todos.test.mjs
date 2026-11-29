@@ -90,7 +90,6 @@ describe("deleteTask()", () => {
     expect(todos).toEqual(todosBeforeDeletion);
   });
 });
-
 describe("toggleCompletedOnTask()", () => {
   test("Expect the 'completed' property to toggle on an existing task", () => {
     const todos = createMockTodos();
@@ -130,25 +129,27 @@ describe("toggleCompletedOnTask()", () => {
       { task: "B", completed: false },
       { task: "C", completed: true },
     ];
-    deleteCompleted(todos);
+    Todos.deleteCompleted(todos);
     expect(todos).toEqual([{ task: "B", completed: false }]);
   });
+
   test("deleteCompleted removes all todos when every task is completed", () => {
     const todos = [
       { task: "A", completed: true },
       { task: "B", completed: true },
       { task: "C", completed: true },
     ];
-    deleteCompleted(todos);
+    Todos.deleteCompleted(todos);
     expect(todos).toEqual([]);
   });
+
   test("deleteCompleted keeps all todos when no task is completed", () => {
     const todos = [
       { task: "A", completed: false },
       { task: "B", completed: false },
       { task: "C", completed: false },
     ];
-    deleteCompleted(todos);
+    Todos.deleteCompleted(todos);
     expect(todos).toEqual([
       { task: "A", completed: false },
       { task: "B", completed: false },
