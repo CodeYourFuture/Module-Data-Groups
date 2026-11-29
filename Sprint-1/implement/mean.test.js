@@ -61,8 +61,8 @@ it("throws when the input is not an array", () => {
 // Given no argument at all
 // When passed to calculateMean
 // Then it should throw Error("calculateMean requires an array of numbers")
-it("throws when the input has no argument", () => {
-  expect(() => calculateMean("")).toThrow(
+it("throws when no argument is provided", () => {
+  expect(() => calculateMean()).toThrow(
     "calculateMean requires an array of numbers"
   );
 });
