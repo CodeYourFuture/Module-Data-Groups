@@ -1,25 +1,31 @@
 let timer;
-
 function setAlarm() {
-  const alarmInput = document.getElementById("alarmSet").value;
+  const inputValue = document.getElementById("alarmSet").value;
   const heading = document.getElementById("timeRemaining");
 
-  let timeRemaining = Number(alarmInput);
+  let totalSeconds = Number(inputValue);
 
-  if (alarmInput === "" || timeRemaining <= 0) {
+  if (inputValue === "" || totalSeconds <= 0) {
     return;
   }
 
   clearInterval(timer);
 
-  heading.textContent = `Time Remaining: 00:${String(timeRemaining).padStart(2, "0")}`;
+  function updateDisplay() {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    heading.textContent = `Time Remaining: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  updateDisplay();
 
   timer = setInterval(() => {
-    timeRemaining = timeRemaining - 1;
+    totalSeconds--;
 
-    heading.textContent = `Time Remaining: 00:${String(timeRemaining).padStart(2, "0")}`;
+    updateDisplay();
 
-    if (timeRemaining === 0) {
+    if (totalSeconds === 0) {
       clearInterval(timer);
       playAlarm();
     }
