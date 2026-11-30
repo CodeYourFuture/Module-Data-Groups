@@ -13,7 +13,9 @@ function calculateMean(list) {
     }
     total = total + item;
   }
-  return Number(total.toFixed(2)) / list.length;
+  return total / list.length;
 }
+
+console.log(calculateMean([0.001, 0.002, 0.0015]));
 
 module.exports = calculateMean;
