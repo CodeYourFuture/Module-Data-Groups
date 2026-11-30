@@ -1,4 +1,10 @@
-function setAlarm() {}
+function setAlarm() {
+  const alarmTime = Number(document.getElementById("alarmSet").value);
+  let alarmTimeRemaining = alarmTime;
+
+  const min = Math.floor(alarmTimeRemaining / 60);
+  const sec = alarmTimeRemaining % 60;
+}
 
 // DO NOT EDIT BELOW HERE
 
