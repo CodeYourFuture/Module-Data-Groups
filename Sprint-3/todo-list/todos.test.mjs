@@ -138,3 +138,25 @@ describe("deleteCompleted()", () => {
     ]);
   });
 });
+
+test("keeps all tasks when none are completed", () => {
+  const todos = [
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+  ];
+
+  Todos.deleteCompleted(todos);
+
+  expect(todos).toEqual([
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+  ]);
+});
+
+test("does nothing when the list is empty", () => {
+  const todos = [];
+
+  Todos.deleteCompleted(todos);
+
+  expect(todos).toEqual([]);
+});
