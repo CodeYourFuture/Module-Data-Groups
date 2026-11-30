@@ -5,16 +5,20 @@ function setAlarm() {
   const min = Math.floor(alarmTimeRemaining / 60);
   const sec = alarmTimeRemaining % 60;
 
-  setInterval(() => {
+  const timer = setInterval(() => {
     if (alarmTimeRemaining === 0) {
-      clearInterval();
+      clearInterval(timer);
       playAlarm();
     } else {
       alarmTimeRemaining = alarmTimeRemaining - 1;
     }
+
+    const min = Math.floor(alarmTimeRemaining / 60);
+    const sec = alarmTimeRemaining % 60;
+
     document.getElementById("timeRemaining").textContent =
       `Time Remaining: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
-  });
+  }, 1000);
 }
 
 // DO NOT EDIT BELOW HERE
