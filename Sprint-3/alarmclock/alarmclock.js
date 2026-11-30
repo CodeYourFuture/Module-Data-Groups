@@ -11,16 +11,26 @@ function showTime() {
 }
 
 function setAlarm() {
-  clearInterval(timer); // stop any old countdown
-  timeLeft = Number(document.getElementById("alarmSet").value);
+  clearInterval(timer); 
+
+  const input = document.getElementById("alarmSet").value;
+  if (input.trim() === "") {
+    return;
+  }
+  timeLeft = Number(input);
+
+  if (timeLeft <= 0 || !Number.isFinite(timeLeft)) {
+    return;
+  }
   showTime();
 
   timer = setInterval(() => {
     timeLeft = timeLeft - 1;
     showTime();
 
-    if (timeLeft <= 0) {
+    if (timeLeft === 0) {
       clearInterval(timer);
+      timer = null;
       playAlarm();
     }
   }, 1000);
