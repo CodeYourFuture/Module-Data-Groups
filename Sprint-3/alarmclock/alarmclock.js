@@ -1,4 +1,30 @@
-function setAlarm() {}
+let timer = null;
+let timeLeft = 0;
+
+function showTime() {
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+  const text =
+    String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+  document.getElementById("timeRemaining").textContent =
+    "Time Remaining: " + text;
+}
+
+function setAlarm() {
+  clearInterval(timer); // stop any old countdown
+  timeLeft = Number(document.getElementById("alarmSet").value);
+  showTime();
+
+  timer = setInterval(() => {
+    timeLeft = timeLeft - 1;
+    showTime();
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      playAlarm();
+    }
+  }, 1000);
+}
 
 // DO NOT EDIT BELOW HERE
 
