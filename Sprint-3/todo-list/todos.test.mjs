@@ -141,3 +141,25 @@ test("delete completed from an empty list leaves it empty", () => {
   Todos.deleteCompleted(todos);
   expect(todos).toHaveLength(0);
 });
+
+test("Delete all tasks when every task is completed", () => {
+  const todos = [
+    { task: "Task 1 description", completed: true },
+    { task: "Task 2 description", completed: true },
+  ];
+  Todos.deleteCompleted(todos);
+  expect(todos).toHaveLength(0);
+});
+
+test("Delete nothing when no tasks are completed", () => {
+  const todos = [
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+  ];
+  const todosBeforeDeletion = [
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+  ];
+  Todos.deleteCompleted(todos);
+  expect(todos).toEqual(todosBeforeDeletion);
+});
