@@ -8,19 +8,24 @@
   ]
 */
 
-// Append a new task to todos[]
-export function addTask(todos, task, completed = false) {
-  todos.push({ task, completed });
+
+// Add a new task
+export function addTask(todos, task, completed = false, deadline = null) {
+  todos.push({
+    task,
+    completed,
+    deadline
+  });
 }
 
-// Delete todos[taskIndex] if it exists
+// Delete an individual task
 export function deleteTask(todos, taskIndex) {
   if (taskIndex >= 0 && taskIndex < todos.length) {
     todos.splice(taskIndex, 1);
   }
 }
 
-// Toggle the "completed" property of todos[taskIndex] if the task exists.
+// Toggle completed status
 export function toggleCompletedOnTask(todos, taskIndex) {
   if (taskIndex >= 0 && taskIndex < todos.length) {
     todos[taskIndex].completed = !todos[taskIndex].completed;
@@ -28,9 +33,11 @@ export function toggleCompletedOnTask(todos, taskIndex) {
 }
 
 // Delete all completed tasks
-export function deleteCompleted(todoList) {
-  const remainingTasks = todoList.filter((todo) => !todo.completed);
-
-  todoList.length = 0;
-  todoList.push(...remainingTasks);
+export function deleteCompleted(todos) {
+  for (let i = todos.length - 1; i >= 0; i--) {
+    if (todos[i].completed === true) {
+      todos.splice(i, 1);
+    }
+  }
 }
+

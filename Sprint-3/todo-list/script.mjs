@@ -1,48 +1,55 @@
-// Store everything imported from './todos.mjs' module as properties of an object named Todos
+
 import * as Todos from "./todos.mjs";
 
-// To store the todo tasks
 const todos = [];
 
-// Set up tasks to be performed once on page load
+const todoListEl = document.getElementById("todo-list");
+
+const todoListItemTemplate =
+  document.getElementById("todo-item-template").content.firstElementChild;
+
+// Set up event listeners
 window.addEventListener("load", () => {
-  document.getElementById("add-task-btn").addEventListener("click", addNewTodo);
-  document
-    .getElementById("delete-completed")
+  document.getElementById("add-task-btn")
+    .addEventListener("click", addNewTodo);
+
+  document.getElementById("delete-completed")
     .addEventListener("click", deleteCompletedTasks);
 
-  // Populate sample data
+  // Sample tasks
   Todos.addTask(todos, "Wash the dishes", false);
   Todos.addTask(todos, "Do the shopping", true);
 
   render();
 });
 
-// A callback that reads the task description from an input field and
-// append a new task to the todo list.
+// Add a new task
 function addNewTodo() {
   const taskInput = document.getElementById("new-task-input");
+  const deadlineInput = document.getElementById("new-task-deadline");
+
   const task = taskInput.value.trim();
+  const deadline = deadlineInput ? deadlineInput.value || null : null;
+
   if (task) {
-    Todos.addTask(todos, task, false);
+    Todos.addTask(todos, task, false, deadline);
+    taskInput.value = "";
+
+    if (deadlineInput) {
+      deadlineInput.value = "";
+    }
+
     render();
   }
-
-  taskInput.value = "";
 }
+
 // Delete all completed tasks
 function deleteCompletedTasks() {
   Todos.deleteCompleted(todos);
   render();
 }
 
-// Note:
-// - Store the reference to the <ul> element with id "todo-list" here
-//   to avoid querying the DOM repeatedly inside render().
-// - This variable is declared here to be close to the only function that uses it.
-const todoListEl = document.getElementById("todo-list");
-
-// Render the whole todo list
+// Render all tasks
 function render() {
   todoListEl.innerHTML = "";
 
@@ -52,27 +59,32 @@ function render() {
   });
 }
 
-// Note:
-// - First child of #todo-item-template is a <li> element.
-//   We will create each ToDo list item as a clone of this node.
-// - This variable is declared here to be close to the only function that uses it.
-const todoListItemTemplate =
-  document.getElementById("todo-item-template").content.firstElementChild;
-
-// Create a <li> element for the given todo task
+// Create a list item
 function createListItem(todo, index) {
-  const li = todoListItemTemplate.cloneNode(true); // true => Do a deep copy of the node
+  const li = todoListItemTemplate.cloneNode(true);
 
   li.querySelector(".description").textContent = todo.task;
+
+  // Display deadline if available
+  const deadlineElement = li.querySelector(".deadline");
+
+  if (deadlineElement) {
+    deadlineElement.textContent = todo.deadline
+      ? `Deadline: ${todo.deadline}`
+      : "";
+  }
+
   if (todo.completed) {
     li.classList.add("completed");
   }
 
+  // Toggle completed status
   li.querySelector(".complete-btn").addEventListener("click", () => {
     Todos.toggleCompletedOnTask(todos, index);
     render();
   });
 
+  // Delete individual task
   li.querySelector(".delete-btn").addEventListener("click", () => {
     Todos.deleteTask(todos, index);
     render();
