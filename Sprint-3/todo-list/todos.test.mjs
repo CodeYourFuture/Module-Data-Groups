@@ -129,12 +129,12 @@ describe("deletCompleted()", () => {
   test("should remove completed tasks from the array", () => {
     const todos = createMockTodos();
     const todosBeforeDeleteComplete = createMockTodos();
-    const expectedLengthRemaing = todosBeforeDeleteComplete.filter(
+    const expectedLengthRemaining = todosBeforeDeleteComplete.filter(
       (todo) => !todo.completed
     ).length;
     Todos.deleteCompleted(todos);
 
-    expect(todos).toHaveLength(expectedLengthRemaing);
+    expect(todos).toHaveLength(expectedLengthRemaining);
     expect(todos[0]).toEqual(todosBeforeDeleteComplete[1]);
     expect(todos[1]).toEqual(todosBeforeDeleteComplete[3]);
   });
