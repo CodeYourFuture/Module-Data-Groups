@@ -3,7 +3,7 @@
 // Below are some test cases the implementation doesn't handle well.
 // Fix the implementation for these tests, and try to think of as many other edge cases as possible - write tests and fix those too.
 
-const parseQueryString = require("./querystring.js")
+const parseQueryString = require("./querystring.js");
 
 test("should parse values containing '='", () => {
   expect(parseQueryString("equation=a=b-2")).toEqual({
@@ -45,4 +45,24 @@ test("should store values of a key in an array when the key has 2 or more values
     key: ["value1", "value2", "value3"],
     foo: "bar",
   });
+});
+
+test("should return an empty object for empty or missing input", () => {
+  expect(parseQueryString("")).toEqual({});
+  expect(parseQueryString()).toEqual({});
+});
+
+test("should decode encoded separators and Unicode characters", () => {
+  expect(parseQueryString("search=a%26b%3Dc&name=Jos%C3%A9")).toEqual({
+    search: "a&b=c",
+    name: "José",
+  });
+});
+
+test("should safely parse a __proto__ key", () => {
+  const result = parseQueryString("__proto__=safe");
+
+  expect(Object.prototype.hasOwnProperty.call(result, "__proto__")).toBe(true);
+  expect(result.__proto__).toBe("safe");
+  expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
 });
