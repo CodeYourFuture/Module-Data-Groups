@@ -1,4 +1,8 @@
+// Don't change this function.
 function calculateMedian(list) {
+  if (!Array.isArray(list)) {
+    throw new Error("calculateMedian requires an array of numbers");
+  }
   if (list.length === 0) {
     throw new Error("calculateMedian requires a non-empty array");
   }
