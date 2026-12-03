@@ -1,9 +1,12 @@
 function setAlarm() {
   const alarmTime = Number(document.getElementById("alarmSet").value);
-  let alarmTimeRemaining = alarmTime;
+  let alarmTimeRemaining = Math.max(0, alarmTime);
+  if (alarmTimeRemaining === 0) {
+    playAlarm();
+    return;
+  }
   const min = Math.floor(alarmTimeRemaining / 60);
   const sec = alarmTimeRemaining % 60;
-  alarmTimeRemaining = Math.max(0, alarmTimeRemaining);
 
   document.getElementById("timeRemaining").textContent =
     `Time Remaining: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
