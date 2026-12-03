@@ -1,4 +1,8 @@
+let timer;
 function setAlarm() {
+  if (timer) {
+    clearInterval(timer);
+  }
   const alarmTime = Number(document.getElementById("alarmSet").value);
   let alarmTimeRemaining = Math.max(0, alarmTime);
   if (alarmTimeRemaining === 0) {
@@ -11,7 +15,7 @@ function setAlarm() {
   document.getElementById("timeRemaining").textContent =
     `Time Remaining: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
 
-  const timer = setInterval(() => {
+  timer = setInterval(() => {
     alarmTimeRemaining = alarmTimeRemaining - 1;
     if (alarmTimeRemaining === 0) {
       clearInterval(timer);
