@@ -99,6 +99,25 @@ describe("deleteTask()", () => {
     expect(todos.every((todo) => !todo.completed)).toBe(true);
     expect(todos.map((todo) => todo.id)).toEqual(expectedIds);
   });
+
+  test("Delete all completed ToDos when every task is completed", () => {
+    const todos = [
+      { task: "Task 1 description", completed: true },
+      { task: "Task 2 description", completed: true },
+    ];
+    Todos.deleteCompleted(todos);
+    expect(todos).toHaveLength(0);
+  });
+
+  test("Keep all ToDos when no task is completed", () => {
+    const todos = [
+      { task: "Task 1 description", completed: false },
+      { task: "Task 2 description", completed: false },
+    ];
+    const todosBeforeDeletion = structuredClone(todos);
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual(todosBeforeDeletion);
+  });
 });
 
 describe("toggleCompletedOnTask()", () => {
