@@ -4,22 +4,29 @@ let timeLeft = 0;
 function showTime() {
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
-  const text =
-    String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+ 
+  const formattedMinutes = String(minutes).padStart(2, "0");
+  const formattedSeconds = String(seconds).padStart(2, "0");
+
+  const text = formattedMinutes + ":" + formattedSeconds;
   document.getElementById("timeRemaining").textContent =
     "Time Remaining: " + text;
 }
 
 function setAlarm() {
-  clearInterval(timer); 
+  clearInterval(timer);
 
   const input = document.getElementById("alarmSet").value;
   if (input.trim() === "") {
     return;
   }
   timeLeft = Number(input);
-
-  if (timeLeft <= 0 || !Number.isFinite(timeLeft)) {
+  if (
+    timeLeft <= 0 ||
+    !Number.isFinite(timeLeft) ||
+    !Number.isInteger(timeLeft)
+  ) {
+    alert("Please enter a positive whole number.");
     return;
   }
   showTime();
