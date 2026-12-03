@@ -2,19 +2,20 @@ let isCountingDown = false;
 
 function setAlarm() {
   const timeSubmitted = document.getElementById("alarmSet").value;
+  const message = document.getElementById("reminder");
   let totalSeconds = Number(timeSubmitted);
 
   if (totalSeconds <= 0 || Number.isInteger(totalSeconds) === false) {
-    return (document.getElementById("reminder").textContent =
+    return (message.textContent =
       "Value of time should be integer and more than '0'.");
   }
 
   if (isCountingDown === true) {
-    return (document.getElementById("reminder").textContent =
+    return (message.textContent =
       "Alarm is counting down. Pressing 'set alarm' is disallowed.");
   }
 
-  document.getElementById("reminder").textContent = "";
+  message.textContent = "";
   function updateDisplay() {
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
