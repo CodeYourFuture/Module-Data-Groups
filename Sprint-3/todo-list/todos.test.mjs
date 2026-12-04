@@ -17,6 +17,8 @@ function createMockTodos() {
   ];
 }
 
+// Return a mock ToDO List data with no elements
+
 // A mock task to simulate user input
 const theTask = { task: "The Task", completed: false };
 
@@ -90,6 +92,7 @@ describe("deleteTask()", () => {
     expect(todos).toEqual(todosBeforeDeletion);
   });
 
+  // Tests for deleteCompleted()
   test("Delete all completed tasks", () => {
     const todos = createMockTodos();
     const todosBeforeDeletion = createMockTodos();
@@ -101,6 +104,15 @@ describe("deleteTask()", () => {
 
     expect(todos[0]).toEqual(todosBeforeDeletion[1]);
     expect(todos[1]).toEqual(todosBeforeDeletion[3]);
+  });
+
+  test("No change when usesing button with empty task", () => {
+    const todos = [];
+
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(0);
+    expect(todos).toEqual([]);
   });
 });
 
