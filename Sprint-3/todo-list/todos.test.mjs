@@ -17,7 +17,15 @@ function createMockTodos() {
   ];
 }
 
-// Return a mock ToDO List data with no elements
+// Return a mock ToDO List data with 4 false elements
+function createFalseMockTodos() {
+  return [
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+    { task: "Task 3 description", completed: false },
+    { task: "Task 4 description", completed: false },
+  ];
+}
 
 // A mock task to simulate user input
 const theTask = { task: "The Task", completed: false };
@@ -91,8 +99,10 @@ describe("deleteTask()", () => {
     Todos.deleteTask(todos, -1);
     expect(todos).toEqual(todosBeforeDeletion);
   });
+});
 
-  // Tests for deleteCompleted()
+// Tests for deleteCompleted()
+describe("deleteCompleted()", () => {
   test("Delete all completed tasks", () => {
     const todos = createMockTodos();
     const todosBeforeDeletion = createMockTodos();
@@ -106,13 +116,23 @@ describe("deleteTask()", () => {
     expect(todos[1]).toEqual(todosBeforeDeletion[3]);
   });
 
-  test("No change when usesing button with empty task", () => {
+  test("No change when use of delete completed button with empty task", () => {
     const todos = [];
 
     Todos.deleteCompleted(todos);
 
     expect(todos).toHaveLength(0);
     expect(todos).toEqual([]);
+  });
+
+  test("No change when use of delete completed button with only uncompleted  tasks", () => {
+    const todos = createFalseMockTodos();
+    const todosBeforeDeletion = [...todos];
+
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(4);
+    expect(todos).toEqual(todosBeforeDeletion);
   });
 });
 
