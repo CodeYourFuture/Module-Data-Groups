@@ -26,7 +26,7 @@ test("invert on multiple properties object swaps every key and value", () => {
 });
 
 // String values
-test("invert on a string value object swaps  key and value", () => {
+test("invert on a string value object swaps key and value", () => {
   expect(invert({ a: "hello" })).toEqual({ hello: "a" });
 });
 
@@ -36,7 +36,7 @@ test("invert with duplicate values keeps the last value", () => {
 });
 
 // Invalid input
-test("invert on invalid input throws 'invert requires a valid input' ", () => {
+test("invert on invalid input throws 'invert requires a valid input'", () => {
   expect(() => invert()).toThrow("invert requires a valid input");
   expect(() => invert(null)).toThrow("invert requires a valid input");
   expect(() => invert([1, 2])).toThrow("invert requires a valid input");
