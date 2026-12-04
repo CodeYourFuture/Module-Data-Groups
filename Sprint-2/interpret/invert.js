@@ -22,10 +22,10 @@ function invert(obj) {
 module.exports = invert;
 
 // a) What is the current return value when invert is called with { a : 1 }
-//  - undefined.
+//  - { key: 1 }
 
 // b) What is the current return value when invert is called with { a: 1, b: 2 }
-//  - undefined.
+//  - { key: 2 };
 
 // c) What is the target return value when invert is called with {a : 1, b: 2}
 //  - "{1" : "a", ""2": "b"}
