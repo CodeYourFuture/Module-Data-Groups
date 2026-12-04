@@ -1,5 +1,7 @@
 let timer;
 function setAlarm() {
+  document.body.style.background = "white";
+  audio.pause();
   const alarmInput = document.querySelector("#alarmSet");
   const alarmTime = document.querySelector("#timeRemaining");
   let timeInSecond = Number(alarmInput.value);
