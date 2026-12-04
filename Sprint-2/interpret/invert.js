@@ -7,7 +7,7 @@
 // E.g. invert({x : 10, y : 20}), target output: {"10": "x", "20": "y"}
 
 function invert(obj) {
-  if (typeof obj !== "object") {
+  if (typeof obj !== "object" || obj === null || Array.isArray(obj)) {
     throw new Error("invert requires a valid input");
   }
   const invertedObj = {};
