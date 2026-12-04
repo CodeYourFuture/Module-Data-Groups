@@ -20,7 +20,7 @@ const tally = require("./tally.js");
 // When passed an array of items
 // Then it should return an object containing the count for each unique item
 test("tally on an array of items returns the count", () => {
-  expect(tally(["a", "a", "b", "c", ])).toEqual({ a: 2, b:1, c:1});
+  expect(tally(["a", "a", "b", "c"])).toEqual({ a: 2, b: 1, c: 1 });
 });
 
 // Given an empty array
@@ -41,5 +41,7 @@ test("tally with duplicate items return duplicate counts", () => {
 // When passed to tally
 // Then it should throw Error("tally requires an array")
 test("tally with invalid input returns tally requires an array", () => {
-  expect(() => tally("list", 2, " ")).toThrow("tally requires an array");
+  expect(() => tally("list")).toThrow("tally requires an array");
+  expect(() => tally(2)).toThrow("tally requires an array");
+  expect(() => tally()).toThrow("tally requires an array");
 });
