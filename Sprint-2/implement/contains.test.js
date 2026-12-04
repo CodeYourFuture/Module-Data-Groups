@@ -50,4 +50,8 @@ test("contains on non-object returns contains requires an object", () => {
   expect(() => contains(([1, 2, 3], "a"))).toThrow(
     "contains requires an object"
   );
+  expect(() => contains(("hello", "a"))).toThrow("contains requires an object");
+  expect(() => contains((1, 2, 3, "a"))).toThrow("contains requires an object");
+  expect(() => contains((null, "a"))).toThrow("contains requires an object");
+  expect(() => contains("a")).toThrow("contains requires an object");
 });
