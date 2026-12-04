@@ -46,12 +46,10 @@ test("contains with a non-existent property returns false", () => {
 // When passed to contains
 // Then it should throw Error("contains requires an object")
 // (careful: typeof [] and typeof null are both "object")
-test("contains on non-object returns contains requires an object", () => {
-  expect(() => contains(([1, 2, 3], "a"))).toThrow(
-    "contains requires an object"
-  );
-  expect(() => contains(("hello", "a"))).toThrow("contains requires an object");
-  expect(() => contains((1, 2, 3, "a"))).toThrow("contains requires an object");
-  expect(() => contains((null, "a"))).toThrow("contains requires an object");
-  expect(() => contains("a")).toThrow("contains requires an object");
+test("contains on non-object throws contains requires an object", () => {
+  expect(() => contains([1, 2, 3], "a")).toThrow("contains requires an object");
+  expect(() => contains("hello", "a")).toThrow("contains requires an object");
+  expect(() => contains(123, "a")).toThrow("contains requires an object");
+  expect(() => contains(null, "a")).toThrow("contains requires an object");
+  expect(() => contains()).toThrow("contains requires an object");
 });
