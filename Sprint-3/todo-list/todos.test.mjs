@@ -27,6 +27,16 @@ function createFalseMockTodos() {
   ];
 }
 
+// Return a mock ToDO List data with 4 true elements
+function createTrueMockTodos() {
+  return [
+    { task: "Task 1 description", completed: true },
+    { task: "Task 2 description", completed: true },
+    { task: "Task 3 description", completed: true },
+    { task: "Task 4 description", completed: true },
+  ];
+}
+
 // A mock task to simulate user input
 const theTask = { task: "The Task", completed: false };
 
@@ -118,6 +128,15 @@ describe("deleteCompleted()", () => {
 
   test("No change when use of delete completed button with empty task", () => {
     const todos = [];
+
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(0);
+    expect(todos).toEqual([]);
+  });
+
+  test("Making empty list when use of delete completed button with only completed tasks", () => {
+    const todos = createTrueMockTodos();
 
     Todos.deleteCompleted(todos);
 
