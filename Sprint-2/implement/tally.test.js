@@ -1,22 +1,24 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
 const tally = require("./tally.js");
 
 test("returns an empty object for an empty array", () => {
-  assert.deepEqual(tally([]), {});
+  expect(tally([])).toEqual({});
 });
 
 test("counts each unique item once", () => {
-  assert.deepEqual(tally(["a", "b"]), {
+  expect(tally(["a", "b"])).toEqual({
     a: 1,
     b: 1,
   });
 });
 
 test("tallies repeated items accurately", () => {
-  assert.deepEqual(tally(["a", "b", "a", "c", "a"]), {
+  expect(tally(["a", "b", "a", "c", "a"])).toEqual({
     a: 3,
     b: 1,
     c: 1,
   });
+});
+
+test("throws an error when given something that is not an array", () => {
+  expect(() => tally("aba")).toThrow("tally requires an array");
 });
