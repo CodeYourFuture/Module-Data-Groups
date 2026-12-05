@@ -3,7 +3,7 @@
 // Below are some test cases the implementation doesn't handle well.
 // Fix the implementation for these tests, and try to think of as many other edge cases as possible - write tests and fix those too.
 
-const parseQueryString = require("./querystring.js")
+const parseQueryString = require("./querystring.js");
 
 test("should parse values containing '='", () => {
   expect(parseQueryString("equation=a=b-2")).toEqual({
@@ -44,5 +44,35 @@ test("should store values of a key in an array when the key has 2 or more values
   expect(parseQueryString("key=value1&key=value2&key=value3&foo=bar")).toEqual({
     key: ["value1", "value2", "value3"],
     foo: "bar",
+  });
+});
+
+//more edge cases
+
+test("should return an empty object for an empty query string", () => {
+  expect(parseQueryString("")).toEqual({});
+});
+
+test("should ignore multiple empty pairs", () => {
+  expect(parseQueryString("&&&")).toEqual({});
+});
+
+test("should handle multiple keys without values", () => {
+  expect(parseQueryString("name&age&city")).toEqual({
+    name: "",
+    age: "",
+    city: "",
+  });
+});
+
+test("should handle duplicate keys with empty values", () => {
+  expect(parseQueryString("key=&key=value")).toEqual({
+    key: ["", "value"],
+  });
+});
+
+test("should preserve an encoded plus sign", () => {
+  expect(parseQueryString("search=C%2B%2B")).toEqual({
+    search: "C++",
   });
 });
