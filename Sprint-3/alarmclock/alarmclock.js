@@ -5,9 +5,9 @@ function setAlarm() {
   }
   const alarmTime = Number(document.getElementById("alarmSet").value);
   let alarmTimeRemaining = Math.max(0, alarmTime);
-  if (alarmTimeRemaining === 0) {
-    playAlarm();
-    return;
+  if (alarmTimeRemaining <= 0) {
+    alert("Please insure countdown time is at least 1 second");
+    return false;
   }
   const min = Math.floor(alarmTimeRemaining / 60);
   const sec = alarmTimeRemaining % 60;
