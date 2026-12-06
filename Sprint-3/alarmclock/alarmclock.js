@@ -12,7 +12,7 @@ function showTimeRemaining(totalSecond) {
 }
 function setAlarm() {
   clearInterval(timer);
-  let seconds = Number(document.getElementById("alarmSet").value);
+  let seconds = Math.floor(Number(document.getElementById("alarmSet").value));
 
   if (!(seconds > 0)) {
     showTimeRemaining(0);
