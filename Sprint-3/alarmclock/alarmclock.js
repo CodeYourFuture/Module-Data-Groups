@@ -8,7 +8,7 @@ function formatTime(totalSeconds) {
 }
 function showTimeRemaining(totalSecond) {
   const title = document.getElementById("timeRemaining");
-  title.innerText = "Time Remaining: " + formateTime(totalSecond);
+  title.innerText = "Time Remaining: " + formatTime(totalSecond);
 }
 function setAlarm() {
   clearInterval(timer);
