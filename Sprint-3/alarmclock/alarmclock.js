@@ -1,4 +1,34 @@
-function setAlarm() {}
+let timer;
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return (
+    String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0")
+  );
+}
+function showTimeRemaining(totalSecond) {
+  const title = document.getElementById("timeRemaining");
+  title.innerText = "Time Remaining: " + formatTime(totalSecond);
+}
+function setAlarm() {
+  let seconds = Math.floor(Number(document.getElementById("alarmSet").value));
+
+  if (!(seconds > 0)) {
+    return;
+  }
+  clearInterval(timer);
+  showTimeRemaining(seconds);
+
+  timer = setInterval(() => {
+    seconds = seconds - 1;
+    showTimeRemaining(seconds);
+
+    if (seconds <= 0) {
+      clearInterval(timer);
+      playAlarm();
+    }
+  }, 1000);
+}
 
 // DO NOT EDIT BELOW HERE
 
