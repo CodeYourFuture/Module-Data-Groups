@@ -15,15 +15,15 @@ function setAlarm() {
   let seconds = Number(document.getElementById("alarmSet").value);
 
   if (!(seconds > 0)) {
-    title.innerText = "Time Remaining: 00:00";
+    showTimeRemaining(0);
     return;
   }
 
-  title.innerText = "Time Remaining: " + formatTime(seconds);
+  showTimeRemaining(seconds);
 
   timer = setInterval(() => {
     seconds = seconds - 1;
-    title.innerText = "Time Remaining: " + formatTime(seconds);
+    showTimeRemaining(seconds);
 
     if (seconds <= 0) {
       clearInterval(timer);
