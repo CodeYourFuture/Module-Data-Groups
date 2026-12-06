@@ -11,14 +11,12 @@ function showTimeRemaining(totalSecond) {
   title.innerText = "Time Remaining: " + formatTime(totalSecond);
 }
 function setAlarm() {
-  clearInterval(timer);
   let seconds = Math.floor(Number(document.getElementById("alarmSet").value));
 
   if (!(seconds > 0)) {
-    showTimeRemaining(0);
     return;
   }
-
+  clearInterval(timer);
   showTimeRemaining(seconds);
 
   timer = setInterval(() => {
