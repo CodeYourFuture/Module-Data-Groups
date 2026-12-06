@@ -13,7 +13,6 @@ function showTimeRemaining(totalSecond) {
 function setAlarm() {
   clearInterval(timer);
   let seconds = Number(document.getElementById("alarmSet").value);
-  const title = document.getElementById("timeRemaining");
 
   if (!(seconds > 0)) {
     title.innerText = "Time Remaining: 00:00";
