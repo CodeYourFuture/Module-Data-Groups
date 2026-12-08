@@ -13,7 +13,25 @@ function createMockTodos() {
     { task: "Task 1 description", completed: true },
     { task: "Task 2 description", completed: false },
     { task: "Task 3 description", completed: true },
-    { task: "Task 4 description", completed: false },        
+    { task: "Task 4 description", completed: false },
+  ];
+}
+
+function createMockTodosCompleted() {
+  return [
+    { task: "Task 1 description", completed: true },
+    { task: "Task 2 description", completed: true },
+    { task: "Task 3 description", completed: true },
+    { task: "Task 4 description", completed: true },
+  ];
+}
+
+function createMockTodosNoCompleted() {
+  return [
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+    { task: "Task 3 description", completed: false },
+    { task: "Task 4 description", completed: false },
   ];
 }
 
@@ -29,7 +47,6 @@ describe("addTask()", () => {
   });
 
   test("Should append a new task to the end of a ToDo list", () => {
-
     const todos = createMockTodos();
     const lengthBeforeAddition = todos.length;
     Todos.addTask(todos, theTask.task, theTask.completed);
@@ -42,7 +59,6 @@ describe("addTask()", () => {
 });
 
 describe("deleteTask()", () => {
-
   test("Delete the first task", () => {
     const todos = createMockTodos();
     const todosBeforeDeletion = createMockTodos();
@@ -53,7 +69,7 @@ describe("deleteTask()", () => {
 
     expect(todos[0]).toEqual(todosBeforeDeletion[1]);
     expect(todos[1]).toEqual(todosBeforeDeletion[2]);
-    expect(todos[2]).toEqual(todosBeforeDeletion[3]);        
+    expect(todos[2]).toEqual(todosBeforeDeletion[3]);
   });
 
   test("Delete the second task (a middle task)", () => {
@@ -66,7 +82,7 @@ describe("deleteTask()", () => {
 
     expect(todos[0]).toEqual(todosBeforeDeletion[0]);
     expect(todos[1]).toEqual(todosBeforeDeletion[2]);
-    expect(todos[2]).toEqual(todosBeforeDeletion[3]);        
+    expect(todos[2]).toEqual(todosBeforeDeletion[3]);
   });
 
   test("Delete the last task", () => {
@@ -79,7 +95,7 @@ describe("deleteTask()", () => {
 
     expect(todos[0]).toEqual(todosBeforeDeletion[0]);
     expect(todos[1]).toEqual(todosBeforeDeletion[1]);
-    expect(todos[2]).toEqual(todosBeforeDeletion[2]);        
+    expect(todos[2]).toEqual(todosBeforeDeletion[2]);
   });
 
   test("Delete a non-existing task", () => {
@@ -94,7 +110,6 @@ describe("deleteTask()", () => {
 });
 
 describe("toggleCompletedOnTask()", () => {
-
   test("Expect the 'completed' property to toggle on an existing task", () => {
     const todos = createMockTodos();
     const taskIndex = 1;
@@ -111,12 +126,11 @@ describe("toggleCompletedOnTask()", () => {
     const todos = createMockTodos();
     const todosBeforeToggle = createMockTodos();
     Todos.toggleCompletedOnTask(todos, 1);
-    
-    expect(todos[0]).toEqual(todosBeforeToggle[0]);    
+
+    expect(todos[0]).toEqual(todosBeforeToggle[0]);
     expect(todos[2]).toEqual(todosBeforeToggle[2]);
     expect(todos[3]).toEqual(todosBeforeToggle[3]);
   });
-
 
   test("Expect no change when toggling on a non-existing task", () => {
     const todos = createMockTodos();
@@ -130,3 +144,50 @@ describe("toggleCompletedOnTask()", () => {
   });
 });
 
+describe("deleteCompleted()", () => {
+  test("Delete all completed tasks", () => {
+    const todos = createMockTodos();
+    const todosBeforeDeletion = createMockTodos();
+    let lengthAfterDeletion = 0;
+    for (const todo of todos) {
+      if (todo.completed === false) {
+        lengthAfterDeletion++;
+      }
+    }
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(lengthAfterDeletion);
+    expect(todos[0]).toEqual(todosBeforeDeletion[1]);
+    expect(todos[1]).toEqual(todosBeforeDeletion[3]);
+  });
+
+  test("Delete all completed tasks (all are completed)", () => {
+    const todos = createMockTodosCompleted();
+    const todosBeforeDeletion = createMockTodosCompleted();
+    let lengthAfterDeletion = 0;
+    for (const todo of todos) {
+      if (todo.completed === false) {
+        lengthAfterDeletion++;
+      }
+    }
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(lengthAfterDeletion);
+  });
+
+  test("Delete all completed tasks (none are completed)", () => {
+    const todos = createMockTodosNoCompleted();
+    const todosBeforeDeletion = createMockTodosNoCompleted();
+    let lengthAfterDeletion = 0;
+    for (const todo of todos) {
+      if (todo.completed === false) {
+        lengthAfterDeletion++;
+      }
+    }
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(lengthAfterDeletion);
+    expect(todos[0]).toEqual(todosBeforeDeletion[0]);
+    expect(todos[1]).toEqual(todosBeforeDeletion[1]);
+  });
+});
