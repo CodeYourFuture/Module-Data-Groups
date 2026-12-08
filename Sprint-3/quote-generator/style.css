@@ -1,1 +1,71 @@
-/** Write your CSS in here **/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+  background: #f3f1ec;
+  color: #263238;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.quote-card {
+  width: min(100%, 42rem);
+  padding: clamp(2rem, 6vw, 4rem);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgb(38 50 56 / 10%);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  color: #526b63;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#quote {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.45;
+}
+
+#author {
+  margin: 1.5rem 0 2rem;
+  color: #68777b;
+  font-size: 1rem;
+}
+
+#author::before {
+  content: "— ";
+}
+
+button {
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #526b63;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #3f574f;
+}
+
+button:focus-visible {
+  outline: 3px solid #c78d5a;
+  outline-offset: 3px;
+}
