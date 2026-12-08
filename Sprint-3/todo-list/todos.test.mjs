@@ -15,7 +15,25 @@ function createMockTodos() {
     { task: "Task 3 description", completed: true },
     { task: "Task 4 description", completed: false },        
   ];
-}
+};
+
+function createMockTodosCompleted() {
+  return [
+    { task: "Task 1 description", completed: true },
+    { task: "Task 2 description", completed: true },
+    { task: "Task 3 description", completed: true },
+    { task: "Task 4 description", completed: true },        
+  ];
+};
+
+function createMockTodosNoCompleted() {
+  return [
+    { task: "Task 1 description", completed: false },
+    { task: "Task 2 description", completed: false },
+    { task: "Task 3 description", completed: false },
+    { task: "Task 4 description", completed: false },        
+  ];
+};
 
 // A mock task to simulate user input
 const theTask = { task: "The Task", completed: false };
@@ -143,8 +161,37 @@ describe("deleteCompleted()", () => {
     Todos.deleteCompleted(todos);
 
     expect(todos).toHaveLength(lengthAfterDeletion);
-
     expect(todos[0]).toEqual(todosBeforeDeletion[1]);
     expect(todos[1]).toEqual(todosBeforeDeletion[3]);
+  });
+
+  test("Delete all completed tasks (all are completed)", () => {
+    const todos = createMockTodosCompleted();
+    const todosBeforeDeletion = createMockTodosCompleted();
+    let lengthAfterDeletion = 0;
+    for (const todo of todos) {
+      if (todo.completed === false) {
+        lengthAfterDeletion++;
+      }
+    }
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(lengthAfterDeletion);
+  });
+
+  test("Delete all completed tasks (none are completed)", () => {
+    const todos = createMockTodosNoCompleted();
+    const todosBeforeDeletion = createMockTodosNoCompleted();
+    let lengthAfterDeletion = 0;
+    for (const todo of todos) {
+      if (todo.completed === false) {
+        lengthAfterDeletion++;
+      }
+    }
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toHaveLength(lengthAfterDeletion);
+    expect(todos[0]).toEqual(todosBeforeDeletion[0]);
+    expect(todos[1]).toEqual(todosBeforeDeletion[1]);
   });
 });
