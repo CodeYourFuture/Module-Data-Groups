@@ -4,6 +4,7 @@ let interval;
 
 function setAlarm() {
   pauseAlarm();
+  clearInterval(interval);
   let remainingTime = setTimeInput.value;
   let remainingMin = Math.floor(remainingTime/60);
   let remainingSec = remainingTime % 60;
@@ -40,7 +41,6 @@ function playAlarm() {
 }
 
 function pauseAlarm() {
-  clearInterval(interval);
   audio.pause();
 }
 
