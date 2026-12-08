@@ -10,7 +10,7 @@ window.addEventListener("load", () => {
   document
     .getElementById("delete-completed-tasks-btn")
     .addEventListener("click", () => {
-      Todos.deleteCompletedTasks(todos);
+      Todos.deleteAllCompletedTasks(todos);
       render();
     });
 
