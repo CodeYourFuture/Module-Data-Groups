@@ -23,7 +23,40 @@ const calculateMean = require("./mean.js");
 // When passed to calculateMean
 // Then it should return their mean
 // Delete this test.todo and replace it with a test.
-test.todo("given [1, 2, 6], returns 3");
+test("given [1, 2, 6], returns 3", () => {
+  expect(calculateMean([1, 2, 6])).toBe(3);
+});
+
+test("given an array with one number, returns that number", () => {
+  expect(calculateMean([7])).toBe(7);
+});
+
+test("given negative and decimal numbers, returns the correct mean", () => {
+  expect(calculateMean([-2, 3.5, 4.5])).toBe(2);
+});
+test("given an empty array, throws an error", () => {
+  expect(() => calculateMean([])).toThrow(
+    "calculateMean requires a non-empty array"
+  );
+});
+
+test("given a value that isn't an array, throws an error", () => {
+  expect(() => calculateMean("banana")).toThrow(
+    "calculateMean requires an array of numbers"
+  );
+});
+
+test("given no argument, throws an error", () => {
+  expect(() => calculateMean()).toThrow(
+    "calculateMean requires an array of numbers"
+  );
+});
+
+test("given an array containing a non-number, throws an error", () => {
+  expect(() => calculateMean([1, "2", 3])).toThrow(
+    "calculateMean requires an array of numbers"
+  );
+});
 
 // Given an array with a single number
 // When passed to calculateMean
