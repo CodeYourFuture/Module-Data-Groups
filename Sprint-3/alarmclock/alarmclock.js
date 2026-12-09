@@ -9,9 +9,7 @@ function setAlarm() {
 
   if (remainingTime < 0 || remainingTime - Math.floor(remainingTime) != 0) {
     timeRemainingEl.innerText = "Please input a positive whole number";
-    throw new Error(
-      "Please input a positive whole number"
-    );
+    throw new Error("Please input a positive whole number");
   }
 
   setTimeRemainingEl(remainingTime);
@@ -19,14 +17,14 @@ function setAlarm() {
   interval = setInterval(() => {
     remainingTime--;
     setTimeRemainingEl(remainingTime);
-    if(remainingTime === 0){
+    if (remainingTime === 0) {
       clearInterval(interval);
       playAlarm();
     }
   }, 1000);
-};
+}
 
-function setTimeRemainingEl(remainingTime){
+function setTimeRemainingEl(remainingTime) {
   let remainingMin = Math.floor(remainingTime / 60)
     .toString()
     .padStart(2, "0");
