@@ -1,5 +1,6 @@
 let remainingSeconds = 0;
 let countdownId = null;
+let countdownPaused = false;
 
 function setAlarm() {
   const seconds = Number(document.getElementById("alarmSet").value);
@@ -12,19 +13,48 @@ function setAlarm() {
     window.clearInterval(countdownId);
   }
 
+  const pauseButton = document.getElementById("pauseResume");
+  countdownPaused = false;
+  pauseButton.disabled = false;
+  pauseButton.innerText = "Pause";
+  document.body.classList.remove("alarm-finished");
   remainingSeconds = seconds;
   updateTimeRemaining();
 
-  countdownId = window.setInterval(() => {
-    remainingSeconds -= 1;
-    updateTimeRemaining();
+  startCountdown();
+}
 
-    if (remainingSeconds === 0) {
-      window.clearInterval(countdownId);
-      countdownId = null;
-      playAlarm();
-    }
-  }, 1000);
+function startCountdown() {
+  countdownId = window.setInterval(countdownTick, 1000);
+}
+
+function countdownTick() {
+  remainingSeconds -= 1;
+  updateTimeRemaining();
+
+  if (remainingSeconds === 0) {
+    window.clearInterval(countdownId);
+    countdownId = null;
+    countdownPaused = false;
+    document.getElementById("pauseResume").disabled = true;
+    document.body.classList.add("alarm-finished");
+    playAlarm();
+  }
+}
+
+function toggleCountdownPause() {
+  const pauseButton = document.getElementById("pauseResume");
+
+  if (countdownId !== null) {
+    window.clearInterval(countdownId);
+    countdownId = null;
+    countdownPaused = true;
+    pauseButton.innerText = "Resume";
+  } else if (countdownPaused) {
+    countdownPaused = false;
+    pauseButton.innerText = "Pause";
+    startCountdown();
+  }
 }
 
 function updateTimeRemaining() {
@@ -50,6 +80,10 @@ function setup() {
   document.getElementById("stop").addEventListener("click", () => {
     pauseAlarm();
   });
+
+  document
+    .getElementById("pauseResume")
+    .addEventListener("click", toggleCountdownPause);
 }
 
 function playAlarm() {
@@ -60,6 +94,7 @@ function playAlarm() {
 function pauseAlarm() {
   audio.pause();
   audio.currentTime = 0;
+  document.body.classList.remove("alarm-finished");
 }
 
 window.onload = setup;
