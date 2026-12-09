@@ -1,4 +1,4 @@
-const remainingTimeEl = document.getElementById("timeRemaining");
+const timeRemainingEl = document.getElementById("timeRemaining");
 const setTimeInput = document.getElementById("alarmSet");
 let interval;
 
@@ -23,7 +23,7 @@ function setTimeRemainingEl(remainingTime){
     .toString()
     .padStart(2, "0");
   let remainingSec = (remainingTime % 60).toString().padStart(2, "0");
-  remainingTimeEl.innerText = `Time Remaining: ${remainingMin}:${remainingSec}`;
+  timeRemainingEl.innerText = `Time Remaining: ${remainingMin}:${remainingSec}`;
 }
 
 // DO NOT EDIT BELOW HERE
