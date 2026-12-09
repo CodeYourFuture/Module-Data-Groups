@@ -6,6 +6,14 @@ function setAlarm() {
   pauseAlarm();
   clearInterval(interval);
   let remainingTime = setTimeInput.value;
+
+  if (remainingTime < 0 || remainingTime - Math.floor(remainingTime) != 0) {
+    timeRemainingEl.innerText = "Please input a positive whole number";
+    throw new Error(
+      "Please input a positive whole number"
+    );
+  }
+
   setTimeRemainingEl(remainingTime);
 
   interval = setInterval(() => {
