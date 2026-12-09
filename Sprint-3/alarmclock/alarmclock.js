@@ -6,20 +6,24 @@ function setAlarm() {
   pauseAlarm();
   clearInterval(interval);
   let remainingTime = setTimeInput.value;
-  let remainingMin = Math.floor(remainingTime/60);
-  let remainingSec = remainingTime % 60;
-  remainingTimeEl.innerText = `Time Remaining: ${remainingMin.toString().padStart(2, "0")}:${remainingSec.toString().padStart(2, "0")}`;
+  setTimeRemainingEl(remainingTime);
 
   interval = setInterval(() => {
     remainingTime--;
-    let remainingMin = Math.floor(remainingTime / 60);
-    let remainingSec = remainingTime % 60;
-    remainingTimeEl.innerText = `Time Remaining: ${remainingMin.toString().padStart(2, "0")}:${remainingSec.toString().padStart(2, "0")}`;
+    setTimeRemainingEl(remainingTime);
     if(remainingTime === 0){
       clearInterval(interval);
       playAlarm();
     }
   }, 1000);
+};
+
+function setTimeRemainingEl(remainingTime){
+  let remainingMin = Math.floor(remainingTime / 60)
+    .toString()
+    .padStart(2, "0");
+  let remainingSec = (remainingTime % 60).toString().padStart(2, "0");
+  remainingTimeEl.innerText = `Time Remaining: ${remainingMin}:${remainingSec}`;
 }
 
 // DO NOT EDIT BELOW HERE
