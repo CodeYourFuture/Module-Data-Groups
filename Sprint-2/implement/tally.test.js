@@ -44,3 +44,7 @@ test("tally counts duplicate items", () => {
 test("tally throws an error when given an invalid input", () => {
   expect(() => tally("hello")).toThrow("tally requires an array");
 });
+
+test("tally throws an error when no argument is provided", () => {
+  expect(() => tally()).toThrow("tally requires an array");
+});
