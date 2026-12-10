@@ -115,4 +115,8 @@ describe("calculateMedian", () => {
       new Error("calculateMedian requires an array of numbers")
     );
   });
+
+  it("throws for a sparse array", () => {
+    expect(() => calculateMedian([1, , 3])).toThrow();
+  });
 });
