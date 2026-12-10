@@ -58,6 +58,12 @@ test("given an array containing a non-number, throws an error", () => {
   );
 });
 
+test("given a sparse array, throws an error", () => {
+  expect(() => calculateMean([1, , 3])).toThrow(
+    "calculateMean requires an array of numbers"
+  );
+});
+
 // Given an array with a single number
 // When passed to calculateMean
 // Then it should return that number
