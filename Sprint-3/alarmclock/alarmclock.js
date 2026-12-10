@@ -11,7 +11,7 @@ function setAlarm() {
 
   let secondsRemaining = Number(inputValue);
 
-  if (!Number.isFinite(secondsRemaining) || secondsRemaining < 0) {
+  if (!Number.isInteger(secondsRemaining) || secondsRemaining < 0) {
     return;
   }
 
@@ -67,6 +67,11 @@ function playAlarm() {
 }
 
 function pauseAlarm() {
+  if (countdownInterval !== null) {
+    window.clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+
   audio.pause();
   document.body.classList.remove("alarm-active");
 }
