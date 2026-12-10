@@ -12,7 +12,7 @@ function calculateMedian(list) {
   if (list.length === 0) {
     throw new Error("calculateMedian requires a non-empty array");
   }
-  if (!list.every((item) => typeof item === "number")) {
+  if (!Array.from(list).every((item) => typeof item === "number")) {
     throw new Error("calculateMedian requires an array of numbers");
   }
 
