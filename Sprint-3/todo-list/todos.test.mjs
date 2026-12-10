@@ -130,3 +130,25 @@ describe("toggleCompletedOnTask()", () => {
   });
 });
 
+describe("deleteCompleted()", () => {
+  test("Deletes every completed task and keeps incomplete tasks", () => {
+    const todos = createMockTodos();
+    Todos.deleteCompleted(todos);
+
+    expect(todos).toEqual([
+      { task: "Task 2 description", completed: false },
+      { task: "Task 4 description", completed: false },
+    ]);
+  });
+
+  test("Leaves the list unchanged when no tasks are completed", () => {
+    const todos = [
+      { task: "Task 1", completed: false },
+      { task: "Task 2", completed: false },
+    ];
+
+    Todos.deleteCompleted(todos);
+    expect(todos).toHaveLength(2);
+  });
+});
+
