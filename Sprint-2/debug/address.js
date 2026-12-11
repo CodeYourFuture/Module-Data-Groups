@@ -1,6 +1,10 @@
 // Predict and explain first...
 
+// The output will be my house number is underfined
+
 // This code should log out the houseNumber from the address object
+// This is because address 0 does not acdesss the houseNumber property
+
 // but it isn't working...
 // Fix anything that isn't working
 
