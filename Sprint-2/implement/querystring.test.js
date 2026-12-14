@@ -66,3 +66,21 @@ test("should safely parse a __proto__ key", () => {
   expect(result.__proto__).toBe("safe");
   expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
 });
+
+test("should not add query parameters to Object.prototype", () => {
+  const key = "__queryStringTestProperty__";
+  const originalDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, key);
+
+  try {
+    const result = parseQueryString(`${key}=safe`);
+
+    expect(result[key]).toBe("safe");
+    expect(Object.hasOwn(Object.prototype, key)).toBe(false);
+  } finally {
+    if (originalDescriptor) {
+      Object.defineProperty(Object.prototype, key, originalDescriptor);
+    } else {
+      delete Object.prototype[key];
+    }
+  }
+});
