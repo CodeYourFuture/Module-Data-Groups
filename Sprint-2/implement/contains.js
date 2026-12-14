@@ -7,7 +7,7 @@ function contains(object, propertyName) {
     throw new Error("contains requires an object");
   }
 
-  return Object.prototype.hasOwnProperty.call(object, propertyName);
+  return Object.hasOwn(object, propertyName);
 }
 
 module.exports = contains;
