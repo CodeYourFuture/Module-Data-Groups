@@ -20,6 +20,16 @@ function calculateMedian(list) {
 }
 
 // Implement this function. See describe-median.test.js for the acceptance criteria.
-function describeMedian(list) {}
+function describeMedian(list) {
+  try {
+    if (Array.isArray(list) && list.length === 0) {
+      throw new Error("calculateMedian requires a non-empty array");
+    }
+
+    return "The median is " + calculateMedian(list);
+  } catch (error) {
+    return "Could not calculate a median: " + error.message;
+  }
+}
 
 module.exports = describeMedian;
