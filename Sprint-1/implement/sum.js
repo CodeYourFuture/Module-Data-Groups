@@ -1,13 +1,14 @@
 function sum(elements) {
+  if (!Array.isArray(elements)) {
+    throw new Error("sum requires an array of numbers");
+  }
+
   if (
     !elements.every(
       (currentValue) =>
         typeof currentValue === "number" && !Number.isNaN(currentValue)
     )
   ) {
-    throw new Error("sum requires an array of numbers");
-  }
-  if (!Array.isArray(elements)) {
     throw new Error("sum requires an array of numbers");
   }
 
