@@ -3,7 +3,9 @@ function calculateMedian(list) {
   if (!Array.isArray(list)) {
     throw new Error("calculateMedian requires an array of numbers");
   }
-
+  if (list.length === 0) {
+    throw new Error("calculateMedian requires a non-empty array");
+  }
   for (const item of list) {
     if (typeof item !== "number") {
       throw new Error("calculateMedian requires an array of numbers");
