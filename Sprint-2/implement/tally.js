@@ -6,7 +6,7 @@ function tally(items) {
   const counts = {};
 
   for (const item of items) {
-    if (Object.prototype.hasOwnProperty.call(counts, item)) {
+    if (Object.hasOwn(counts, item)) {
       counts[item] += 1;
     } else {
       Object.defineProperty(counts, item, {
