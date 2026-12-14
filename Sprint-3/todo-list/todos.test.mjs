@@ -150,5 +150,22 @@ describe("deleteCompleted()", () => {
     Todos.deleteCompleted(todos);
     expect(todos).toHaveLength(2);
   });
+
+  test("Deletes every task when all tasks are completed", () => {
+    const todos = [
+      { task: "Task 1", completed: true },
+      { task: "Task 2", completed: true },
+    ];
+
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual([]);
+  });
+
+  test("Leaves an empty list empty", () => {
+    const todos = [];
+
+    Todos.deleteCompleted(todos);
+    expect(todos).toEqual([]);
+  });
 });
 
