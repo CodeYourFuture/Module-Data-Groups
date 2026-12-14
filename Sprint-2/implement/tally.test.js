@@ -49,3 +49,21 @@ test.each(["a", 42, null])("throws when passed invalid input", (value) => {
 test("throws when no argument is passed", () => {
   expect(() => tally()).toThrow("tally requires an array");
 });
+
+test("does not add item keys to Object.prototype", () => {
+  const key = "__tallyPrototypeCheck__";
+  const originalDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, key);
+
+  try {
+    const result = tally([key]);
+
+    expect(result[key]).toBe(1);
+    expect(Object.hasOwn(Object.prototype, key)).toBe(false);
+  } finally {
+    if (originalDescriptor) {
+      Object.defineProperty(Object.prototype, key, originalDescriptor);
+    } else {
+      delete Object.prototype[key];
+    }
+  }
+});
