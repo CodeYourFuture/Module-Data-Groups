@@ -23,12 +23,47 @@ const tally = require("./tally.js");
 // Given an empty array
 // When passed to tally
 // Then it should return an empty object
-test.todo("tally on an empty array returns an empty object");
+test("tally on an empty array returns an empty object", () => {
+  expect(tally([])).toEqual({});
+});
 
 // Given an array with duplicate items
 // When passed to tally
 // Then it should return counts for each unique item
+test("counts duplicate items", () => {
+  expect(tally(["a", "a", "a"])).toEqual({ a: 3 });
+  expect(tally(["a", "a", "b", "c"])).toEqual({ a: 2, b: 1, c: 1 });
+});
+
+test("counts a single item once", () => {
+  expect(tally(["a"])).toEqual({ a: 1 });
+});
 
 // Given an invalid input like a string, a number, or no argument at all
 // When passed to tally
 // Then it should throw Error("tally requires an array")
+test.each(["a", 42, null])("throws when passed invalid input", (value) => {
+  expect(() => tally(value)).toThrow("tally requires an array");
+});
+
+test("throws when no argument is passed", () => {
+  expect(() => tally()).toThrow("tally requires an array");
+});
+
+test("does not add item keys to Object.prototype", () => {
+  const key = "__tallyPrototypeCheck__";
+  const originalDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, key);
+
+  try {
+    const result = tally([key]);
+
+    expect(result[key]).toBe(1);
+    expect(Object.hasOwn(Object.prototype, key)).toBe(false);
+  } finally {
+    if (originalDescriptor) {
+      Object.defineProperty(Object.prototype, key, originalDescriptor);
+    } else {
+      delete Object.prototype[key];
+    }
+  }
+});

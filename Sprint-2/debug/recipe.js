@@ -1,4 +1,8 @@
 // Predict and explain first...
+// The code will print 'bruschetta serves 2
+// ingredients:
+// [object Object]', 
+// because the template literal is trying to print the entire recipe object instead of the ingredients array.
 
 // This program should log out the title, how many it serves and the ingredients.
 // Each ingredient should be logged on a new line
@@ -11,5 +15,5 @@ const recipe = {
 };
 
 console.log(`${recipe.title} serves ${recipe.serves}
-  ingredients:
-${recipe}`);
+ingredients:
+${recipe.ingredients.join("\n")}`);
