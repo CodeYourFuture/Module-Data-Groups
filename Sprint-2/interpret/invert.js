@@ -18,16 +18,15 @@ function invert(obj) {
 
 module.exports = invert;
 
-// a) What is the current return value when invert is called with { a : 1 }
-// {1: "a"}
-// b) What is the current return value when invert is called with { a: 1, b: 2 }
-//{"1": "a", "2": "b"}
+// a) What did the original implementation return for { a : 1 }?
+// { key: 1 }
+// b) What did the original implementation return for { a: 1, b: 2 }?
+// { key: 2 }
 // c) What is the target return value when invert is called with {a : 1, b: 2}
 // {"1": "a", "2": "b"}
 // c) What does Object.entries return? Why is it needed in this program?
 // Object.entries returns an array of a given object's own enumerable string-keyed property [key, value] pairs. 
 // It is needed in this program to iterate over the key-value pairs of the input object so that we can swap them and create a new inverted object.
-// d) Explain why the current return value is different from the target output
-// The current return value is different from the target output because the original implementation of invert was not correctly swapping the keys and values. 
-// It may have been returning the original object or not handling the key-value pairs properly. The corrected implementation uses Object.entries to iterate over the key-value pairs and constructs a new object with the keys and values swapped, resulting in the desired output.
+// d) Explain why the original return value was different from the target output
+// The original implementation assigned each value to the literal "key" property, overwriting it on every iteration. It needed to use each value as the new property name and the original key as its value.
 // e) Fix the implementation of invert (and write tests to prove it's fixed!)
