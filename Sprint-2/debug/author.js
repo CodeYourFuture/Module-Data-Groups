@@ -14,6 +14,6 @@ const author = {
   alive: true,
 };
 
-for (const [key, value] of Object.entries(author)) {
-  console.log(`${key}: ${value}`);
+for (const value of Object.values(author)) {
+  console.log(value);
 }
