@@ -5,7 +5,7 @@ function setAlarm() {
   }
   const alarmTime = Number(document.getElementById("alarmSet").value);
   let alarmTimeRemaining = Math.max(0, alarmTime);
-  if (alarmTimeRemaining <= 0) {
+  if (alarmTimeRemaining <= 0 || !Number.isInteger(alarmTime)) {
     alert("Please insure countdown time is at least 1 second");
     return false;
   }
