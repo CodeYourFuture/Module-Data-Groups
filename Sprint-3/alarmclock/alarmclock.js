@@ -1,7 +1,7 @@
-let timer;
+let intervalId;
 function setAlarm() {
-  if (timer) {
-    clearInterval(timer);
+  if (intervalId) {
+    clearInterval(intervalId);
   }
   const alarmTime = Number(document.getElementById("alarmSet").value);
   let alarmTimeRemaining = Math.max(0, alarmTime);
@@ -19,10 +19,10 @@ function setAlarm() {
   }
   updateDisplay();
 
-  timer = setInterval(() => {
+  intervalId = setInterval(() => {
     alarmTimeRemaining = alarmTimeRemaining - 1;
     if (alarmTimeRemaining === 0) {
-      clearInterval(timer);
+      clearInterval(intervalId);
       playAlarm();
     }
     updateDisplay();
@@ -49,7 +49,7 @@ function playAlarm() {
 
 function pauseAlarm() {
   audio.pause();
-  clearInterval(timer);
+  clearInterval(intervalId);
   document.getElementById("timeRemaining").textContent =
     "Time Remaining: 00:00";
 }
