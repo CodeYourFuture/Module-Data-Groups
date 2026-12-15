@@ -499,3 +499,5 @@ const authorElement = document.getElementById("author");
 
 quoteElement.textContent = randomQuote.quote;
 authorElement.textContent = randomQuote.author;
+
+const newQuoteButton = document.getElementById("new-quote");
