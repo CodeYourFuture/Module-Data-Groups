@@ -9,6 +9,7 @@ function setAlarm() {
     alert("Please enter a positive whole number of at least 1 second");
     return false;
   }
+  audio.pause();
   function updateDisplay() {
     const min = Math.floor(alarmTimeRemaining / 60);
     const sec = alarmTimeRemaining % 60;
