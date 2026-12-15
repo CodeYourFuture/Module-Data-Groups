@@ -496,3 +496,6 @@ const randomQuote = pickFromArray(quotes);
 
 const quoteElement = document.getElementById("quote");
 const authorElement = document.getElementById("author");
+
+quoteElement.textContent = randomQuote.quote;
+authorElement.textContent = randomQuote.author;
