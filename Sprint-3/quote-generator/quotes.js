@@ -503,5 +503,8 @@ authorElement.textContent = randomQuote.author;
 const newQuoteButton = document.getElementById("new-quote");
 
 newQuoteButton.addEventListener("click", function () {
-  console.log("Button clicked!");
+  const newRandomQuote = pickFromArray(quotes);
+
+  quoteElement.textContent = newRandomQuote.quote;
+  authorElement.textContent = newRandomQuote.author;
 });
