@@ -9,11 +9,14 @@ function setAlarm() {
     alert("Please insure countdown time is at least 1 second");
     return false;
   }
-  const min = Math.floor(alarmTimeRemaining / 60);
-  const sec = alarmTimeRemaining % 60;
+  function updateDisplay() {
+    const min = Math.floor(alarmTimeRemaining / 60);
+    const sec = alarmTimeRemaining % 60;
 
-  document.getElementById("timeRemaining").textContent =
-    `Time Remaining: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    document.getElementById("timeRemaining").textContent =
+      `Time Remaining: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  }
+  updateDisplay();
 
   timer = setInterval(() => {
     alarmTimeRemaining = alarmTimeRemaining - 1;
@@ -21,11 +24,7 @@ function setAlarm() {
       clearInterval(timer);
       playAlarm();
     }
-    const min = Math.floor(alarmTimeRemaining / 60);
-    const sec = alarmTimeRemaining % 60;
-
-    document.getElementById("timeRemaining").textContent =
-      `Time Remaining: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    updateDisplay();
   }, 1000);
 }
 
