@@ -48,6 +48,9 @@ function playAlarm() {
 
 function pauseAlarm() {
   audio.pause();
+  clearInterval(timer);
+  document.getElementById("timeRemaining").textContent =
+    "Time Remaining: 00:00";
 }
 
 window.onload = setup;
