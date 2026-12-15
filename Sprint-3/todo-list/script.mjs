@@ -8,6 +8,12 @@ const todos = [];
 window.addEventListener("load", () => {
   document.getElementById("add-task-btn").addEventListener("click", addNewTodo);
 
+  const massDeletionBtn = document.getElementById("mass-deletion-btn");
+  massDeletionBtn.addEventListener("click", () => {
+    Todos.deleteCompleted(todos);
+    render();
+  });
+
   // Populate sample data
   Todos.addTask(todos, "Wash the dishes", false); 
   Todos.addTask(todos, "Do the shopping", true);
@@ -74,10 +80,3 @@ function createListItem(todo, index) {
 
   return li;
 }
-
-const massDeletionBtn = document.getElementById("mass-deletion-btn");
-
-massDeletionBtn.addEventListener("click", () => {
-  Todos.deleteCompleted(todos);
-  render();
-})
