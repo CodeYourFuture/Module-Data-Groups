@@ -28,11 +28,11 @@ export function toggleCompletedOnTask(todos, taskIndex) {
   }
 }
 
-export function deleteCompleted(todos){
-  for (let i=0; i<todos.length; i++){
-    if (todos[i].completed){
+export function deleteCompleted(todos) {
+  for (let i = 0; i < todos.length; i++) {
+    if (todos[i].completed) {
       deleteTask(todos, i);
       i--;
     }
   }
-};
+}
