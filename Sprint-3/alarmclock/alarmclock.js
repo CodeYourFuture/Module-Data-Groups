@@ -1,10 +1,13 @@
 let timer;
+let remainingTime = 0;
+let isPaused = false;
+
 function setAlarm() {
-  document.body.style.background = "white";
-  audio.pause();
   const alarmInput = document.querySelector("#alarmSet");
   const alarmTime = document.querySelector("#timeRemaining");
+
   let timeInSecond = Number(alarmInput.value);
+
   if (
     alarmInput.value.trim() === "" ||
     !Number.isFinite(timeInSecond) ||
@@ -12,24 +15,66 @@ function setAlarm() {
   ) {
     return;
   }
+
   clearInterval(timer);
-  alarmTime.innerText = `Time Remaining: ${formatTime(timeInSecond)}`;
+  audio.pause();
+  audio.currentTime = 0;
+
+  remainingTime = timeInSecond;
+  isPaused = false;
+
+  document.body.style.background = "#F8FAFC";
+
+  startTimer();
+
+  alarmTime.innerText = `Time Remaining: ${formatTime(remainingTime)}`;
+}
+
+function startTimer() {
+  clearInterval(timer);
+
   timer = setInterval(() => {
-    timeInSecond = timeInSecond - 1;
-    if (timeInSecond <= 0) {
+    remainingTime--;
+
+    if (remainingTime <= 0) {
+      remainingTime = 0;
       clearInterval(timer);
+      timer = null;
+
       playAlarm();
-      document.body.style.background = "red";
-      timeInSecond = 0;
+      document.body.style.background = "#FEE2E2";
     }
 
-    alarmTime.innerText = `Time Remaining: ${formatTime(timeInSecond)}`;
+    document.querySelector("#timeRemaining").innerText =
+      `Time Remaining: ${formatTime(remainingTime)}`;
   }, 1000);
+}
+
+function pauseTimer() {
+  if (timer === null || timer === undefined || isPaused) {
+    return;
+  }
+
+  clearInterval(timer);
+  timer = null;
+
+  isPaused = true;
+  pauseAlarm();
+}
+
+function resumeTimer() {
+  if (!isPaused || remainingTime <= 0) {
+    return;
+  }
+
+  isPaused = false;
+  startTimer();
 }
 
 function formatTime(timeInSecond) {
   let second = timeInSecond % 60;
   let minute = Math.floor(timeInSecond / 60);
+
   return `${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
 }
 
@@ -41,6 +86,14 @@ audio.loop = true;
 function setup() {
   document.getElementById("set").addEventListener("click", () => {
     setAlarm();
+  });
+
+  document.getElementById("pause").addEventListener("click", () => {
+    if (isPaused) {
+      resumeTimer();
+    } else {
+      pauseTimer();
+    }
   });
 
   document.getElementById("stop").addEventListener("click", () => {
@@ -55,11 +108,18 @@ function playAlarm() {
 function pauseAlarm() {
   audio.pause();
 }
+
 function stopAlarm() {
   clearInterval(timer);
+  timer = null;
+
+  remainingTime = 0;
+  isPaused = false;
+
   audio.pause();
   audio.currentTime = 0;
-  document.body.style.background = "pink";
+
+  document.body.style.background = "#F8FAFC";
 
   document.querySelector("#timeRemaining").innerText = "Time Remaining: 00:00";
 }
