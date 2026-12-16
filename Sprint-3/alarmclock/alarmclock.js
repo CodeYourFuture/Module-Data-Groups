@@ -9,7 +9,6 @@ function setAlarm() {
 
   if (remainingTime <= 0 || !Number.isInteger(remainingTime)) {
     timeRemainingEl.innerText = "Please input a positive whole number";
-    throw new Error("Please input a positive whole number");
   }
 
   setTimeRemainingEl(remainingTime);
