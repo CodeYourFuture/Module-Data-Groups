@@ -52,6 +52,21 @@ h1 {
   background-color: #45a049;
 }
 
+.delete-completed-btn {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #d9534f;
+  color: white;
+  cursor: pointer;
+}
+
+.delete-completed-btn:hover {
+  background-color: #c9302c;
+}
+
 .todo-list {
   list-style-type: none;
   padding-left: 0;
@@ -104,4 +119,12 @@ h1 {
 .todo-item.completed .description {
   text-decoration: line-through;
   color: gray;
+}
+
+.deadline {
+  display: inline-block;
+  margin-top: 4px;
+  color: #555;
+  font-size: 12px;
+  text-decoration: none;
 }
