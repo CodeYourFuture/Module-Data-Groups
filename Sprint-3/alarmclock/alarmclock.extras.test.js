@@ -79,3 +79,29 @@ test("flashes the page and plays the alarm when the countdown ends", () => {
 
   expect(page.window.document.body).not.toHaveClass("alarm-finished");
 });
+
+test("resets the audio when starting a new countdown", () => {
+  const input = page.window.document.querySelector("#alarmSet");
+  const setButton = page.window.document.querySelector("#set");
+
+  input.value = "1";
+  setButton.click();
+  page.window.setInterval.mock.calls[0][0]();
+
+  alarmAudio.currentTime = 12;
+  alarmAudio.pause.mockClear();
+  input.value = "10";
+  setButton.click();
+
+  expect(alarmAudio.pause).toHaveBeenCalledTimes(1);
+  expect(alarmAudio.currentTime).toBe(0);
+  expect(page.window.document.body).not.toHaveClass("alarm-finished");
+});
+
+test("renders the time passed to updateTimeRemaining", () => {
+  page.window.updateTimeRemaining(61);
+
+  expect(page.window.document.querySelector("#timeRemaining")).toHaveTextContent(
+    "Time Remaining: 01:01"
+  );
+});
