@@ -9,6 +9,10 @@ function setAlarm() {
     return;
   }
 
+  if (document.body.classList.contains("alarm-finished")) {
+    pauseAlarm();
+  }
+
   if (countdownId !== null) {
     window.clearInterval(countdownId);
   }
@@ -17,9 +21,8 @@ function setAlarm() {
   countdownPaused = false;
   pauseButton.disabled = false;
   pauseButton.innerText = "Pause";
-  document.body.classList.remove("alarm-finished");
   remainingSeconds = seconds;
-  updateTimeRemaining();
+  updateTimeRemaining(remainingSeconds);
 
   startCountdown();
 }
@@ -30,7 +33,7 @@ function startCountdown() {
 
 function countdownTick() {
   remainingSeconds -= 1;
-  updateTimeRemaining();
+  updateTimeRemaining(remainingSeconds);
 
   if (remainingSeconds === 0) {
     window.clearInterval(countdownId);
@@ -57,9 +60,9 @@ function toggleCountdownPause() {
   }
 }
 
-function updateTimeRemaining() {
-  const minutes = Math.floor(remainingSeconds / 60);
-  const seconds = remainingSeconds % 60;
+function updateTimeRemaining(timeInSeconds) {
+  const minutes = Math.floor(timeInSeconds / 60);
+  const seconds = timeInSeconds % 60;
   const formattedTime = `${String(minutes).padStart(2, "0")}:${String(
     seconds
   ).padStart(2, "0")}`;
