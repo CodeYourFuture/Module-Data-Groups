@@ -491,3 +491,20 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+
+const randomQuote = pickFromArray(quotes);
+
+const quoteElement = document.getElementById("quote");
+const authorElement = document.getElementById("author");
+
+quoteElement.textContent = randomQuote.quote;
+authorElement.textContent = randomQuote.author;
+
+const newQuoteButton = document.getElementById("new-quote");
+
+newQuoteButton.addEventListener("click", function () {
+  const newRandomQuote = pickFromArray(quotes);
+
+  quoteElement.textContent = newRandomQuote.quote;
+  authorElement.textContent = newRandomQuote.author;
+});
