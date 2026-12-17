@@ -13,3 +13,13 @@
 h1 {
   text-align: center;
 }
+
+body.alarm-finished {
+  animation: alarm-flash 700ms steps(2, end) infinite;
+}
+
+@keyframes alarm-flash {
+  50% {
+    background-color: #ffd6d6;
+  }
+}
