@@ -48,3 +48,7 @@ test("tally throws an error when given an invalid input", () => {
 test("tally throws an error when no argument is provided", () => {
   expect(() => tally()).toThrow("tally requires an array");
 });
+
+test("tally throws an error when given a number", () => {
+  expect(() => tally(123)).toThrow("tally requires an array");
+});
