@@ -7,6 +7,9 @@ function setAlarm() {
 
   clearInterval(countdown);
   let remainingTime = seconds;
+  countdown = setInterval(() => {
+    remainingTime--;
+  }, 1000);
 
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
