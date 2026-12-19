@@ -7,18 +7,25 @@ function setAlarm() {
 
   clearInterval(countdown);
   let remainingTime = seconds;
+
   countdown = setInterval(() => {
     remainingTime--;
-  }, 1000);
+  
 
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
+  const minutes = Math.floor(remainingTime / 60);
+  const seconds = remainingTime % 60;
 
   const formattedMinutes = String(minutes).padStart(2, "0");
-  const formattedSeconds = String(remainingSeconds).padStart(2, "0");
+  const formattedSeconds = String(seconds).padStart(2, "0");
 
   heading.textContent = `Time Remaining: ${formattedMinutes}:${formattedSeconds}`;
+
+  if (remainingTime === 0) {
+  clearInterval(countdown);
+  playAlarm();
 }
+
+}, 1000);
 
 // DO NOT EDIT BELOW HERE
 
