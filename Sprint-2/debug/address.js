@@ -1,4 +1,6 @@
 // Predict and explain first...
+// I predict the output will be 'My house number is 42'
+// because address.houseNumber accesses the houseNumber property in the object, which has a value of 42.
 
 // This code should log out the houseNumber from the address object
 // but it isn't working...
