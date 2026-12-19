@@ -6,6 +6,7 @@ function setAlarm() {
   const heading = document.getElementById("timeRemaining");
 
   clearInterval(countdown);
+  let remainingTime = seconds;
 
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
