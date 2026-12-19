@@ -1,3 +1,5 @@
+let countdown;
+
 function setAlarm() {
   const input = document.getElementById("alarmSet");
   const seconds = Number(input.value);
